@@ -49,10 +49,12 @@
     });
     let current = 0;
     const credit = track.closest('.slider').querySelector('.slide-credit');
+    const watch = document.getElementById('cic-watch');
     const mark = i => {
       current = i;
       buttons.forEach((b, n) => b.setAttribute('aria-current', n === i ? 'true' : 'false'));
       if (credit && slides[i].dataset.credit) credit.textContent = slides[i].dataset.credit;
+      if (watch) { watch.href = slides[i].href; watch.firstChild.textContent = (slides[i].dataset.watch || 'Watch') + ' '; watch.setAttribute('aria-label', (slides[i].dataset.watch || 'Watch') + ': ' + slides[i].textContent.trim() + ' (opens in a new tab)'); }
     };
     const go = i => {
       i = Math.max(0, Math.min(slides.length - 1, i));
