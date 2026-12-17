@@ -32,29 +32,39 @@
     if (!r.ok) for (const a of document.querySelectorAll('a[href="resume.pdf"]')) a.hidden = true;
   }).catch(() => {});
 
-  // CIC Media carousel: a native scroller with dot buttons and arrow keys.
-  const track = document.getElementById('cic');
-  if (track) {
+  // Professional work carousels: native scrollers with dot buttons and arrow keys.
+  // A showcase with one panel per slide swaps the panel; a watch button follows the slide's link.
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const box of document.querySelectorAll('.showcase')) {
+    const track = box.querySelector('.carousel');
     const slides = [...track.children];
-    const dots = track.parentElement.querySelector('.dots');
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const dots = box.querySelector('.dots');
+    const credit = box.querySelector('.slide-credit');
+    const watch = box.querySelector('.watch');
+    const panels = [...box.querySelectorAll('.panel')];
+    const name = s => s.dataset.name || s.textContent.trim();
     const buttons = slides.map((s, i) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.setAttribute('aria-label', 'Show slide ' + (i + 1) + ' of ' + slides.length + ': ' + s.textContent.trim());
+      b.setAttribute('aria-label', 'Show ' + (i + 1) + ' of ' + slides.length + ': ' + name(s));
       b.appendChild(document.createElement('span'));
       b.addEventListener('click', () => go(i));
       dots.appendChild(b);
       return b;
     });
     let current = 0;
-    const credit = track.closest('.slider').querySelector('.slide-credit');
-    const watch = document.getElementById('cic-watch');
     const mark = i => {
       current = i;
       buttons.forEach((b, n) => b.setAttribute('aria-current', n === i ? 'true' : 'false'));
       if (credit && slides[i].dataset.credit) credit.textContent = slides[i].dataset.credit;
-      if (watch) { watch.href = slides[i].href; watch.firstChild.textContent = (slides[i].dataset.watch || 'Watch') + ' '; watch.setAttribute('aria-label', (slides[i].dataset.watch || 'Watch') + ': ' + slides[i].textContent.trim() + ' (opens in a new tab)'); }
+      if (panels.length > 1) panels.forEach((p, n) => { p.classList.toggle('on', n === i); p.inert = n !== i; });
+      else if (panels[0]) panels[0].classList.add('on');
+      if (watch && slides[i].href) {
+        const label = slides[i].dataset.watch || 'Watch';
+        watch.href = slides[i].href;
+        watch.firstChild.textContent = label + ' ';
+        watch.setAttribute('aria-label', label + ': ' + name(slides[i]) + ' (opens in a new tab)');
+      }
     };
     const go = i => {
       i = Math.max(0, Math.min(slides.length - 1, i));
