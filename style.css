@@ -88,17 +88,12 @@ nav a.btn { padding: 12px 18px; margin-left: 6px; }
 .dots button span { display: block; width: 8px; height: 8px; border-radius: 99px; background: #5E635F; transition: width 200ms, background 200ms; }
 .dots button[aria-current="true"] span { width: 20px; background: var(--accent); }
 
-.skills { display: flex; flex-wrap: wrap; align-items: stretch; gap: 20px; }
-.skill { display: flex; flex-direction: column; gap: 14px; padding: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; flex-grow: 1; }
-.skill.core { flex: 1.4 1 520px; gap: 24px; padding: 28px; border-color: #3B3525; }
-.side { flex: 1 1 380px; display: flex; flex-direction: column; gap: 20px; }
+.skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.skill { display: flex; flex-direction: column; gap: 20px; padding: 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
 .skill-head { display: flex; align-items: center; gap: 12px; }
-.skill-head h3 { font-size: 19px; }
-.core .skill-head h3 { font-size: 22px; }
-.core-label { font-size: 13px; color: var(--accent); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
-.aside { margin-left: auto; font-size: 12px; color: var(--muted); }
+.skill-head h3 { font-size: 20px; }
 .icon { width: 40px; height: 40px; flex: 0 0 40px; border-radius: 10px; background: var(--raised); display: flex; align-items: center; justify-content: center; }
-.core .icon { width: 44px; height: 44px; flex-basis: 44px; background: #1F1C14; }
+@media (max-width: 760px) { .skills { grid-template-columns: minmax(0, 1fr); } }
 .icon svg { width: 22px; height: 22px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .icon svg circle { fill: var(--panel); }
 .group { display: flex; flex-direction: column; gap: 10px; }
