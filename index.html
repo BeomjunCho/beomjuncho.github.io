@@ -79,9 +79,9 @@
           <h3>Convergence: data-driven character audio</h3>
           <p class="credit">System design + implementation</p>
           <ul>
-            <li>Notify sends a key, a component plays it from a profile Data Asset</li>
+            <li>One audio layer for every enemy: animations say what happened, each enemy's profile decides how it sounds</li>
+            <li>Shared animations stay shared: one notify works for every enemy that uses them</li>
             <li>A new enemy needs one Data Asset, no graph work</li>
-            <li>A handle key stops the last sound before the next plays, so vocals never stack</li>
           </ul>
           <div class="tags"><span>Blueprint</span><span>Data Assets</span><span>Anim Notify</span></div>
           <a class="more yt-link" data-video="convergence" href="#" target="_blank" rel="noopener">View breakdown on YouTube →</a>
