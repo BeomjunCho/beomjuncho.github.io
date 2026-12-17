@@ -48,7 +48,12 @@
       return b;
     });
     let current = 0;
-    const mark = i => { current = i; buttons.forEach((b, n) => b.setAttribute('aria-current', n === i ? 'true' : 'false')); };
+    const credit = track.closest('.slider').querySelector('.slide-credit');
+    const mark = i => {
+      current = i;
+      buttons.forEach((b, n) => b.setAttribute('aria-current', n === i ? 'true' : 'false'));
+      if (credit && slides[i].dataset.credit) credit.textContent = slides[i].dataset.credit;
+    };
     const go = i => {
       i = Math.max(0, Math.min(slides.length - 1, i));
       track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: reduce.matches ? 'auto' : 'smooth' });

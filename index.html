@@ -81,7 +81,7 @@
           <ul>
             <li>Notify sends a key, a component plays it from a profile Data Asset</li>
             <li>A new enemy needs one Data Asset, no graph work</li>
-            <li>Weapon sounds play from socket roles: blade mid, blade end, handle</li>
+            <li>A handle key stops the last sound before the next plays, so vocals never stack</li>
           </ul>
           <div class="tags"><span>Blueprint</span><span>Data Assets</span><span>Anim Notify</span></div>
           <a class="more yt-link" data-video="convergence" href="#" target="_blank" rel="noopener">View breakdown on YouTube →</a>
@@ -149,13 +149,16 @@
 
       <div class="row">
         <div class="thumb slider">
-          <div class="carousel" id="cic" aria-roledescription="carousel" aria-label="CIC Media work" tabindex="0">
-            <div class="slide">Animated films</div>
-            <div class="slide alt">Trailers</div>
-            <div class="slide">Episodes</div>
-            <div class="slide alt">Branded content</div>
+          <div class="frame">
+            <div class="carousel" id="cic" aria-roledescription="carousel" aria-label="CIC Media work" tabindex="0">
+              <a class="slide" href="https://www.viki.com/tv/41671c-the-painted-soul" target="_blank" rel="noopener" data-credit="Image: Viki"><img src="images/cic-painted-soul.jpg" alt="" loading="lazy"><span class="slide-title">The Painted Soul</span></a>
+              <a class="slide" href="https://www.youtube.com/watch?v=BNZG_dMIhH8" target="_blank" rel="noopener" data-credit="Image: SeAH Group"><img src="images/cic-seah-steel-hug.jpg" alt="" loading="lazy"><span class="slide-title">SeAH brand film “Steel Hug”</span></a>
+              <a class="slide" href="https://www.youtube.com/watch?v=3oCxn212Bu4" target="_blank" rel="noopener" data-credit="Image: Shinbi House"><img src="images/cic-shinbi-one-more-summon.jpg" alt="" loading="lazy"><span class="slide-title">Shinbi’s Haunted House: One More Summon, trailer</span></a>
+              <a class="slide" href="https://www.youtube.com/watch?v=uq1Rkr5A7dI" target="_blank" rel="noopener" data-credit="Image: TVING"><img src="images/cic-terror-man.jpg" alt="" loading="lazy"><span class="slide-title">Terror Man, trailer</span></a>
+            </div>
+            <div class="dots" role="group" aria-label="Choose a slide"></div>
           </div>
-          <div class="dots" role="group" aria-label="Choose a slide"></div>
+          <p class="slide-credit">Image: Viki</p>
         </div>
         <div class="who">
           <h3>CIC Media</h3>
