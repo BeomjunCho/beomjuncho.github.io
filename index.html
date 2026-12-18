@@ -10,8 +10,8 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261217-3">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261217-4">
 </head>
 <body>
 
@@ -32,26 +32,34 @@
 </header>
 
 <main>
-<section id="top" class="wrap hero">
-  <div class="hero-text">
-    <p class="kicker">Featured · Bodycam weapon audio</p>
-    <h1>I design sounds in Reaper and build the systems that play them in Unreal Engine 5.</h1>
-    <p class="lead">MetaSounds, Blueprint and data-driven audio pipelines. Sound design and dialogue on <em>Mortal Shell II</em> (2026).</p>
-    <div class="actions">
-      <a class="btn solid" href="#work">See the work</a>
-      <a class="btn" href="#contact">Get in touch</a>
+<section id="top" class="hero">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="kicker"><span class="live" aria-hidden="true"></span>Featured · Bodycam weapon audio</p>
+      <h1>I design sounds in <span class="hl">Reaper</span> and build the systems that play them in <span class="hl">Unreal&nbsp;Engine&nbsp;5</span>.</h1>
+      <p class="lead">MetaSounds, Blueprint and data-driven audio pipelines. Sound design and dialogue on <em>Mortal Shell II</em> (2026).</p>
+      <div class="actions">
+        <a class="btn solid" href="#work">See the work <span aria-hidden="true">→</span></a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <div class="video" data-video="bodycam" data-title="Bodycam weapon audio demo"></div>
+      <p class="note">Rifle, reload foley and ambience in UE 5.8 · about 80 s · Base kit: BodycamFPSKit (Marketplace). Audio design and implementation: me.</p>
     </div>
   </div>
-  <div class="hero-media">
-    <div class="video" data-video="bodycam" data-title="Bodycam weapon audio demo"></div>
-    <p class="note">Rifle, reload foley and ambience in UE 5.8 · about 80 s · Base kit: BodycamFPSKit (Marketplace). Audio design and implementation: me.</p>
-  </div>
+  <div class="wave" aria-hidden="true"></div>
 </section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track"><span>MetaSounds</span><span>Reaper</span><span>Unreal Engine 5</span><span>Blueprint</span><span>Data Assets</span><span>Audio Insights</span><span>iZotope RX</span><span>Pro Tools</span><span>FMOD</span><span>Wwise</span><span>Perforce</span></div>
+</div>
 
 <section id="work" class="band">
   <div class="wrap stack">
     <div class="head">
-      <h2>In-engine work</h2>
+      <h2><span class="idx">01</span>In-engine work</h2>
     </div>
     <div class="cards">
 
@@ -110,7 +118,7 @@
 
 <section id="professional" class="band">
   <div class="wrap stack">
-    <h2>Professional work</h2>
+    <div class="head"><h2><span class="idx">02</span>Professional work</h2></div>
     <div class="showcases">
 
       <article class="showcase">
@@ -148,13 +156,14 @@
       </article>
 
       <article class="showcase">
-        <div class="sc-head"><h3 class="sc-title">Animation</h3><span class="muted small">4 projects</span></div>
+        <div class="sc-head"><h3 class="sc-title">Animation</h3><span class="muted small">5 projects</span></div>
         <div class="frame">
           <div class="carousel" aria-roledescription="carousel" aria-label="Animation work" tabindex="0">
             <a class="slide" href="https://www.viki.com/tv/41671c-the-painted-soul" target="_blank" rel="noopener" data-credit="Image: Viki" data-watch="Watch on Viki" data-name="The Painted Soul"><img src="images/cic-painted-soul.jpg" alt="" loading="lazy"><span class="slide-title">The Painted Soul</span></a>
             <a class="slide" href="https://www.youtube.com/watch?v=BNZG_dMIhH8" target="_blank" rel="noopener" data-credit="Image: SeAH Group" data-watch="Watch the film" data-name="Steel Hug"><img src="images/cic-seah-steel-hug.jpg" alt="" loading="lazy"><span class="slide-title">Steel Hug</span></a>
             <a class="slide" href="https://www.youtube.com/watch?v=3oCxn212Bu4" target="_blank" rel="noopener" data-credit="© CJ ENM" data-watch="Watch the trailer" data-name="Shinbi’s Haunted House: One More Summon"><img src="images/cic-shinbi-one-more-summon.jpg" alt="" loading="lazy"><span class="slide-title">Shinbi’s Haunted House: One More Summon</span></a>
             <a class="slide" href="https://www.youtube.com/watch?v=uq1Rkr5A7dI" target="_blank" rel="noopener" data-credit="© TVING" data-watch="Watch the trailer" data-name="Terror Man"><img src="images/cic-terror-man.jpg" alt="" loading="lazy"><span class="slide-title">Terror Man</span></a>
+            <a class="slide" href="https://welcon.kocca.kr/en/directory/content/supertrons--9343" target="_blank" rel="noopener" data-credit="© Sunwoo &amp; Company" data-watch="View the project" data-name="Supertrons"><img src="images/cic-supertrons.jpg" alt="" loading="lazy"><span class="slide-title">Supertrons</span></a>
           </div>
           <div class="dots" role="group" aria-label="Choose a project"></div>
         </div>
@@ -168,6 +177,7 @@
               <li>Sound design, editing and mixing</li>
               <li>Animated films, trailers and episodes</li>
               <li>Voice-over recording and editing</li>
+              <li>Netflix audio description: recording, editing and processing</li>
             </ul>
             <a class="watch" href="https://www.viki.com/tv/41671c-the-painted-soul" target="_blank" rel="noopener">Watch on Viki <span aria-hidden="true">↗</span></a>
           </div>
@@ -181,7 +191,7 @@
 <section id="skills" class="band">
   <div class="wrap stack">
     <div class="head">
-      <h2>Skills</h2>
+      <h2><span class="idx">03</span>Skills</h2>
       <p class="muted">From the DAW to the engine, and the tools that tie them together.</p>
     </div>
     <div class="skills">
@@ -213,7 +223,8 @@
 <footer id="contact">
   <div class="wrap bar">
     <div>
-      <h2>Let's talk</h2>
+      <p class="kicker">04 · Contact</p>
+      <h2 class="talk">Let's talk</h2>
       <p class="muted">Burnaby, BC, Canada</p>
     </div>
     <div class="actions">
@@ -224,6 +235,6 @@
   </div>
 </footer>
 
-<script src="site.js?v=20261217-3"></script>
+<script src="site.js?v=20261217-4"></script>
 </body>
 </html>

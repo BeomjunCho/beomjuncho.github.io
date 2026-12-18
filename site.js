@@ -1,4 +1,6 @@
 {
+  document.documentElement.classList.add('js');
+
   // YouTube video IDs. Paste the part after "watch?v=" (unlisted videos work too).
   // An empty ID shows "Video coming soon" and hides that card's YouTube link.
   const VIDEOS = {
@@ -9,7 +11,11 @@
 
   for (const box of document.querySelectorAll('.video[data-video]')) {
     const id = VIDEOS[box.dataset.video];
-    if (!id) { box.textContent = 'Video coming soon'; continue; }
+    if (!id) {
+      box.classList.add('empty');
+      box.innerHTML = '<span class="play" aria-hidden="true"></span><span class="soon">Video coming soon</span>';
+      continue;
+    }
     const f = document.createElement('iframe');
     f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id);
     f.title = box.dataset.title || 'Video';
@@ -80,5 +86,53 @@
       if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
     });
     mark(0);
+  }
+
+  // Header turns into a glass bar once the page scrolls.
+  const top = document.querySelector('.top');
+  const onScroll = () => top.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Hero waveform: bars with a speech-like envelope and staggered timing.
+  const wave = document.querySelector('.wave');
+  if (wave) {
+    const n = innerWidth < 600 ? 48 : 96;
+    for (let i = 0; i < n; i++) {
+      const x = i / (n - 1);
+      const env = 0.25 + 0.75 * Math.abs(Math.sin(x * Math.PI * 3.2) * Math.sin(x * Math.PI));
+      const bar = document.createElement('i');
+      bar.style.setProperty('--h', Math.round(18 + env * 82 * (0.7 + 0.3 * Math.sin(i * 1.7))) + '%');
+      bar.style.setProperty('--d', (-(i * 0.13) % 1.6).toFixed(2) + 's');
+      wave.appendChild(bar);
+    }
+  }
+
+  // Ticker: copy the list once so the -50% loop is seamless.
+  const track = document.querySelector('.ticker-track');
+  if (track) track.innerHTML += track.innerHTML;
+
+  // Soft spotlight that follows the pointer on cards.
+  for (const el of document.querySelectorAll('.card, .showcase, .skill')) {
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  }
+
+  // Reveal sections as they scroll in.
+  const items = document.querySelectorAll('.head, .card, .showcase, .skill, footer .bar');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      for (const en of entries) if (en.isIntersecting) {
+        const el = en.target;
+        el.classList.add('in');
+        io.unobserve(el);
+        // Hand transitions back to the element's own hover styles once it has arrived.
+        setTimeout(() => { el.classList.remove('reveal', 'in'); el.style.transitionDelay = ''; }, 1000);
+      }
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach((el, i) => { el.classList.add('reveal'); el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el); });
   }
 }
