@@ -1,31 +1,69 @@
 {
+  document.documentElement.classList.add('js');
+
   // YouTube video IDs. Paste the part after "watch?v=" (unlisted videos work too).
-  // With an ID, the project shows the player and its YouTube link.
-  // Without one, it keeps its still (or a plain "Video in progress" frame) and hides the link.
+  // With an ID, the frame becomes a play button that opens a large player, and its YouTube link shows.
+  // Without one, the frame keeps its still (or a placeholder) with "Video coming soon", and the link stays hidden.
   const VIDEOS = {
     bodycam: '',
     convergence: '',
     yashika: ''
   };
 
-  for (const box of document.querySelectorAll('.video[data-video]')) {
-    const id = VIDEOS[box.dataset.video];
-    if (!id) {
-      if (!box.querySelector('img')) box.textContent = 'Video in progress';
-      continue;
+  // Large player: the iframe is created on open and removed on close, so nothing plays in the background.
+  const dialog = document.querySelector('.player');
+  const frame = dialog && dialog.querySelector('.player-frame');
+  const openPlayer = (id, title) => {
+    if (!dialog || !dialog.showModal) {
+      window.open('https://www.youtube.com/watch?v=' + encodeURIComponent(id), '_blank', 'noopener');
+      return;
     }
     const f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id);
-    f.title = box.dataset.title || 'Video';
-    f.loading = 'lazy';
-    f.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
+    f.title = title;
+    f.allow = 'autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share';
     f.referrerPolicy = 'strict-origin-when-cross-origin';
     f.allowFullscreen = true;
-    box.textContent = '';
-    box.appendChild(f);
-    const note = box.parentElement.querySelector('.media-note');
-    if (note) note.hidden = true;
+    frame.replaceChildren(f);
+    dialog.querySelector('.player-title').textContent = title;
+    dialog.showModal();
+  };
+  if (dialog) {
+    dialog.querySelector('.player-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => frame.replaceChildren());
   }
+
+  for (const box of document.querySelectorAll('.video[data-video]')) {
+    const id = VIDEOS[box.dataset.video];
+    const title = box.dataset.title || 'Video';
+    const still = box.querySelector('img');
+    if (!id) {
+      if (!still) box.classList.add('empty');
+      const soon = document.createElement('span');
+      soon.className = 'soon';
+      soon.textContent = 'Video coming soon';
+      box.appendChild(soon);
+      continue;
+    }
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'open';
+    btn.setAttribute('aria-label', 'Play video: ' + title);
+    const img = still || Object.assign(document.createElement('img'), {
+      src: 'https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/hqdefault.jpg', alt: '', loading: 'lazy'
+    });
+    img.alt = '';
+    const play = document.createElement('span');
+    play.className = 'play';
+    play.setAttribute('aria-hidden', 'true');
+    btn.append(img, play);
+    btn.addEventListener('click', () => openPlayer(id, title));
+    box.replaceChildren(btn);
+  }
+
+  const hint = document.querySelector('.play-hint');
+  if (hint && Object.values(VIDEOS).some(Boolean)) hint.hidden = false;
 
   for (const link of document.querySelectorAll('.yt-link[data-video]')) {
     const id = VIDEOS[link.dataset.video];
@@ -35,8 +73,50 @@
 
   // Resume links stay hidden until resume.pdf sits next to index.html.
   fetch('resume.pdf', { method: 'HEAD' }).then(r => {
-    if (r.ok) return;
-    for (const a of document.querySelectorAll('a[href="resume.pdf"]')) a.hidden = true;
-    for (const row of document.querySelectorAll('.resume-row')) row.hidden = true;
+    if (!r.ok) for (const a of document.querySelectorAll('a[href="resume.pdf"]')) a.hidden = true;
   }).catch(() => {});
+
+  // Header turns into a glass bar once the page scrolls.
+  const top = document.querySelector('.top');
+  const onScroll = () => top.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Hero waveform: bars with a speech-like envelope and staggered timing.
+  const wave = document.querySelector('.wave');
+  if (wave) {
+    const n = innerWidth < 600 ? 48 : 96;
+    for (let i = 0; i < n; i++) {
+      const x = i / (n - 1);
+      const env = 0.25 + 0.75 * Math.abs(Math.sin(x * Math.PI * 3.2) * Math.sin(x * Math.PI));
+      const bar = document.createElement('i');
+      bar.style.setProperty('--h', Math.round(18 + env * 82 * (0.7 + 0.3 * Math.sin(i * 1.7))) + '%');
+      bar.style.setProperty('--d', (-(i * 0.13) % 1.6).toFixed(2) + 's');
+      wave.appendChild(bar);
+    }
+  }
+
+  // Soft spotlight that follows the pointer on cards.
+  for (const el of document.querySelectorAll('.card, .job, .studio, .skill')) {
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  }
+
+  // Light fade-in for the work cards only.
+  const items = document.querySelectorAll('.card');
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(entries => {
+      for (const en of entries) if (en.isIntersecting) {
+        const el = en.target;
+        el.classList.add('in');
+        io.unobserve(el);
+        // Hand transitions back to the card's own hover styles once it has arrived.
+        setTimeout(() => { el.classList.remove('reveal', 'in'); el.style.transitionDelay = ''; }, 800);
+      }
+    }, { rootMargin: '0px 0px -6% 0px' });
+    items.forEach((el, i) => { el.classList.add('reveal'); el.style.transitionDelay = i * 70 + 'ms'; io.observe(el); });
+  }
 }
