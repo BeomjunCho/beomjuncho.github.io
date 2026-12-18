@@ -175,9 +175,18 @@ nav a.btn { padding: 10px 18px; margin-left: 8px; }
 
 /* Footer / contact */
 footer { position: relative; overflow: hidden; border-top: 1px solid var(--line); background: radial-gradient(50% 80% at 15% 100%, rgba(240, 169, 59, 0.12), transparent 70%), var(--bg2); }
-footer .bar { padding-block: 96px 88px; gap: 32px; align-items: end; }
-footer .bar > div:first-child { display: flex; flex-direction: column; gap: 14px; }
-.talk { font-size: clamp(56px, 9vw, 120px); line-height: 0.95; letter-spacing: -0.045em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 0.06em; }
+.cta { padding-block: 96px 72px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 40px; }
+.cta-text { display: flex; flex-direction: column; gap: 16px; max-width: 640px; }
+.cta-sub { margin: 0; font-size: 19px; line-height: 1.5; color: var(--soft); }
+.cta-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.btn.big { padding: 16px 24px; font-size: 17px; }
+.btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.wave-hand { display: inline-block; -webkit-text-fill-color: initial; color: initial; font-size: 0.7em; vertical-align: 0.1em; transform-origin: 70% 80%; animation: hand 2.4s ease-in-out infinite; }
+@keyframes hand { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(16deg); } 20%, 40% { transform: rotate(-8deg); } }
+.base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-block: 22px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.base a { color: var(--muted); text-decoration: none; }
+.base a:hover { color: var(--accent); }
+.talk { font-size: clamp(52px, 8vw, 104px); line-height: 0.95; letter-spacing: -0.045em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 0.06em; }
 
 /* Scroll reveal: only when JS is running, so content never stays hidden */
 .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 700ms ease, transform 700ms cubic-bezier(.2, .7, .2, 1); }
@@ -201,7 +210,8 @@ footer .bar > div:first-child { display: flex; flex-direction: column; gap: 14px
   .wave { height: 64px; margin-top: 40px; }
   .showcase { padding: 16px; }
   .skill { padding: 22px; }
-  footer .bar { padding-block: 72px 64px; }
+  .cta { padding-block: 72px 48px; }
+  .cta-sub { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -127,7 +127,7 @@
   }
 
   // Reveal sections as they scroll in.
-  const items = document.querySelectorAll('.head, .card, .showcase, .skill, footer .bar');
+  const items = document.querySelectorAll('.head, .card, .showcase, .skill, footer .cta');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => {
       for (const en of entries) if (en.isIntersecting) {
