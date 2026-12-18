@@ -96,6 +96,34 @@
     }
   }
 
+  // Games slider: < > move one card at a time; buttons dim at either end and sit level with the key art.
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (const slider of document.querySelectorAll('.slider')) {
+    const track = slider.querySelector('.jobs');
+    const prev = slider.querySelector('.slide-btn.prev');
+    const next = slider.querySelector('.slide-btn.next');
+    const step = () => {
+      const card = track.firstElementChild;
+      return card.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0);
+    };
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max - 2;
+      const art = track.querySelector('.art');
+      if (art) {
+        const a = art.getBoundingClientRect(), s = slider.getBoundingClientRect();
+        slider.style.setProperty('--arrow-y', Math.round(a.top - s.top + a.height / 2) + 'px');
+      }
+    };
+    prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' }));
+    next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }));
+    track.addEventListener('scroll', update, { passive: true });
+    if ('ResizeObserver' in window) new ResizeObserver(update).observe(track);
+    addEventListener('load', update);
+    update();
+  }
+
   // Soft spotlight that follows the pointer on cards.
   for (const el of document.querySelectorAll('.card, .job, .studio, .skill')) {
     el.addEventListener('pointermove', e => {

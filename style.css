@@ -130,7 +130,20 @@ nav a.btn { padding: 10px 18px; margin-left: 8px; }
 .group-block { display: flex; flex-direction: column; gap: 20px; }
 .sc-title { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
 .sc-title::before { content: ""; width: 18px; height: 2px; background: var(--accent); border-radius: 2px; }
-.jobs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+/* Games slider: a scroll-snap track with < > buttons; without JS the track still scrolls sideways */
+.slider { position: relative; }
+.jobs { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain; scrollbar-width: none; padding-block: 6px 12px; margin-block: -6px -12px; }
+.jobs::-webkit-scrollbar { display: none; }
+.jobs:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: calc(var(--r) + 4px); }
+.jobs > .job { flex: 0 0 calc((100% - 24px) / 2); scroll-snap-align: start; }
+.slide-btn { display: none; position: absolute; top: var(--arrow-y, 50%); z-index: 3; width: 48px; height: 48px; margin-top: -24px; place-items: center; padding: 0; border: 1px solid var(--line2); border-radius: 50%; background: rgba(21, 23, 26, 0.9); backdrop-filter: blur(6px); color: var(--ink); cursor: pointer; box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.9); transition: border-color 200ms, color 200ms, opacity 200ms, transform 200ms; }
+.js .slide-btn { display: grid; }
+.slide-btn.prev { left: -24px; }
+.slide-btn.next { right: -24px; }
+.slide-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.slide-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); transform: scale(1.06); }
+.slide-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.slide-btn:disabled { opacity: 0.3; cursor: default; }
 .job { display: flex; flex-direction: column; overflow: hidden; }
 .art { border-bottom: 1px solid var(--line); overflow: hidden; background: var(--raised); }
 .art img { width: 100%; aspect-ratio: 460 / 215; object-fit: cover; object-position: center top; transition: transform 700ms cubic-bezier(.2, .7, .2, 1); }
@@ -210,13 +223,7 @@ footer { position: relative; overflow: hidden; border-top: 1px solid var(--line)
   .credits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .studio-head { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 1020px) and (min-width: 861px) {
-  .jobs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .jobs .job:last-child { grid-column: 1 / -1; flex-direction: row; }
-  .jobs .job:last-child .art { flex: 0 0 46%; border-bottom: 0; border-right: 1px solid var(--line); }
-  .jobs .job:last-child .art img { height: 100%; aspect-ratio: auto; object-position: 70% center; }
-}
-@media (max-width: 860px) { .jobs { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) { .jobs > .job { flex-basis: 100%; } }
 @media (max-width: 760px) {
   .cards, .skills { grid-template-columns: minmax(0, 1fr); }
   nav a:not(.btn) { padding: 8px 10px; }
@@ -233,9 +240,12 @@ footer { position: relative; overflow: hidden; border-top: 1px solid var(--line)
   .credits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
   .cta { padding-block: 72px 48px; }
   .cta-sub { font-size: 17px; }
+  .slide-btn { width: 42px; height: 42px; margin-top: -21px; }
+  .slide-btn.prev { left: -10px; }
+  .slide-btn.next { right: -10px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html, .jobs { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .reveal { opacity: 1; transform: none; }
 }

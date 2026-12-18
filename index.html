@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261217-10">
+<link rel="stylesheet" href="style.css?v=20261217-11">
 </head>
 <body>
 
@@ -130,7 +130,10 @@
 
     <div class="group-block">
       <h3 class="sc-title">Games</h3>
-      <div class="jobs">
+      <div class="slider">
+      <button class="slide-btn prev" type="button" aria-label="Previous game" aria-controls="games-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="slide-btn next" type="button" aria-label="Next game" aria-controls="games-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="jobs" id="games-track" role="region" aria-label="Games" tabindex="0">
         <article class="job">
           <figure class="art">
             <img src="images/mortal-shell-ii.jpg" alt="Mortal Shell II key art" width="460" height="215" loading="lazy">
@@ -181,6 +184,7 @@
             <p class="source">Image: Convergence team</p>
           </div>
         </article>
+      </div>
       </div>
     </div>
 
@@ -298,6 +302,6 @@
   </div>
 </dialog>
 
-<script src="site.js?v=20261217-10"></script>
+<script src="site.js?v=20261217-11"></script>
 </body>
 </html>
