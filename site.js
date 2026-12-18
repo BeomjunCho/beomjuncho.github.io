@@ -108,9 +108,14 @@
     }
   }
 
-  // Ticker: copy the list once so the -50% loop is seamless.
+  // Ticker: the -50% loop needs two identical halves.
   const track = document.querySelector('.ticker-track');
-  if (track) track.innerHTML += track.innerHTML;
+  if (track) {
+    // Repeat the list until one copy is wider than the screen, then double it.
+    const unit = track.innerHTML;
+    while (track.scrollWidth < Math.max(innerWidth, 1920)) track.innerHTML += unit;
+    track.innerHTML += track.innerHTML;
+  }
 
   // Soft spotlight that follows the pointer on cards.
   for (const el of document.querySelectorAll('.card, .showcase, .skill')) {

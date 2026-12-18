@@ -32,6 +32,7 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 600; margin: 0; lette
 h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.05; display: flex; align-items: baseline; gap: 16px; }
 ul { margin: 0; padding-left: 0; list-style: none; color: var(--soft); font-size: 15.5px; display: flex; flex-direction: column; gap: 8px; }
 ul li { position: relative; padding-left: 20px; }
+ul li strong { color: var(--ink); font-weight: 600; }
 ul li::before { content: ""; position: absolute; left: 2px; top: 0.75em; width: 8px; height: 2px; border-radius: 2px; background: var(--accent); }
 figure { margin: 0; }
 .wrap { max-width: 1240px; margin: 0 auto; padding-inline: 32px; }
@@ -139,9 +140,9 @@ nav a.btn { padding: 10px 18px; margin-left: 8px; }
 .frame:hover .slide img { transform: scale(1.03); }
 .slide-title { position: absolute; left: 0; right: 0; top: 0; padding: 16px 18px 36px; font-family: var(--display); font-weight: 600; font-size: 17px; line-height: 1.3; color: #fff; background: linear-gradient(rgba(8, 9, 9, 0.88), rgba(8, 9, 9, 0)); }
 .slide-credit { margin: 0; font-size: 12px; color: var(--faint); }
-.dots { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; padding: 24px 4px 2px; background: linear-gradient(rgba(8, 9, 9, 0), rgba(8, 9, 9, 0.8)); }
+.dots { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); display: flex; justify-content: center; }
 .dots button { width: 30px; height: 30px; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-.dots button span { display: block; width: 8px; height: 8px; border-radius: 99px; background: rgba(255, 255, 255, 0.55); transition: width 250ms, background 250ms; }
+.dots button span { display: block; width: 8px; height: 8px; border-radius: 99px; background: rgba(255, 255, 255, 0.35); transition: width 250ms, background 250ms; }
 .dots button:hover span { background: #fff; }
 .dots button[aria-current="true"] span { width: 24px; background: var(--accent); }
 
