@@ -130,7 +130,7 @@ nav a.btn { padding: 10px 18px; margin-left: 8px; }
 .group-block { display: flex; flex-direction: column; gap: 20px; }
 .sc-title { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
 .sc-title::before { content: ""; width: 18px; height: 2px; background: var(--accent); border-radius: 2px; }
-.jobs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.jobs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .job { display: flex; flex-direction: column; overflow: hidden; }
 .art { border-bottom: 1px solid var(--line); overflow: hidden; background: var(--raised); }
 .art img { width: 100%; aspect-ratio: 460 / 215; object-fit: cover; object-position: center top; transition: transform 700ms cubic-bezier(.2, .7, .2, 1); }
@@ -139,7 +139,7 @@ nav a.btn { padding: 10px 18px; margin-left: 8px; }
 .status { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .pill { padding: 4px 11px; font-size: 12px; font-weight: 600; color: #D9DBD6; border: 1px solid var(--line2); border-radius: 99px; }
 .pill.solid { color: #141210; background: var(--grad); border-color: transparent; }
-.job h4, .studio h4 { font-size: 26px; line-height: 1.2; margin-top: 4px; }
+.job h4, .studio h4 { font-size: 24px; line-height: 1.2; margin-top: 4px; }
 .job-role { font-size: 16px; font-weight: 600; color: var(--accent); }
 .job-meta { margin-top: -6px; font-size: 15px; color: var(--muted); }
 .job ul { margin-top: 6px; }
@@ -209,6 +209,12 @@ footer { position: relative; overflow: hidden; border-top: 1px solid var(--line)
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .credits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .studio-head { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 1020px) and (min-width: 861px) {
+  .jobs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .jobs .job:last-child { grid-column: 1 / -1; flex-direction: row; }
+  .jobs .job:last-child .art { flex: 0 0 46%; border-bottom: 0; border-right: 1px solid var(--line); }
+  .jobs .job:last-child .art img { height: 100%; aspect-ratio: auto; object-position: 70% center; }
 }
 @media (max-width: 860px) { .jobs { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) {
