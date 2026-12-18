@@ -10,242 +10,244 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261217-7">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261217-8">
 </head>
 <body>
 
-<header class="top">
-  <div class="wrap bar">
-    <a class="brand" href="#top">
-      <span class="name">BEOMJUN CHO</span>
-      <span class="role">Audio Designer</span>
-    </a>
+<a class="skip" href="#work">Skip to work</a>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="#top">Beomjun Cho</a>
     <nav aria-label="Main">
       <a href="#work">Work</a>
-      <a href="#professional">Experience</a>
+      <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
+      <a href="resume.pdf" target="_blank" rel="noopener">Resume</a>
       <a href="#contact">Contact</a>
-      <a class="btn solid" href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
     </nav>
   </div>
 </header>
 
-<main>
-<section id="top" class="hero">
-  <div class="glow" aria-hidden="true"></div>
-  <div class="wrap hero-grid">
-    <div class="hero-text">
-      <p class="kicker"><span class="live" aria-hidden="true"></span>Beomjun Cho</p>
-      <div class="title">
-        <h1>Audio Designer</h1>
-        <p class="subtitle">Sound Design · Game Audio Implementation</p>
-      </div>
-      <p class="lead">I'm an audio designer with professional experience in games and animation, specializing in sound design, dialogue editing, and in-engine audio implementation.</p>
-      <div class="actions">
-        <a class="btn solid" href="#work">View Portfolio <span aria-hidden="true">→</span></a>
-        <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
-      </div>
-    </div>
-    <div class="hero-media">
-      <div class="video" data-video="bodycam" data-title="Bodycam weapon audio demo"></div>
-      <p class="note">Rifle, reload foley and ambience in UE 5.8 · about 80 s · Base kit: BodycamFPSKit (Marketplace). Audio design and implementation: me.</p>
-    </div>
+<main id="top">
+
+<section class="wrap intro" aria-labelledby="name">
+  <div class="intro-id">
+    <h1 id="name">Beomjun Cho</h1>
+    <p class="intro-role">Audio Designer</p>
+    <p class="intro-focus">Sound Design &amp; Game Audio Implementation</p>
+    <p class="intro-place">Metro Vancouver, Canada</p>
   </div>
-  <div class="wave" aria-hidden="true"></div>
-</section>
-
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-track"><span>Unreal Engine 5</span><span>Unity</span><span>REAPER</span><span>Pro Tools</span><span>iZotope RX</span><span>FMOD</span><span>Wwise</span><span>Perforce</span><span>Git</span></div>
-</div>
-
-<section id="work" class="band">
-  <div class="wrap stack">
-    <div class="head">
-      <h2><span class="idx">01</span>Selected Work</h2>
-    </div>
-    <div class="cards">
-
-      <article class="card">
-        <div class="video" data-video="bodycam" data-title="Bodycam weapon audio demo"></div>
-        <div class="body">
-          <div class="meta"><span>Tech demo · UE 5.8</span><span>~80 s</span></div>
-          <h3>Military FPS – Weapon Audio</h3>
-          <p class="credit">Sound Design &amp; Technical Implementation · Unreal Engine 5</p>
-          <ul>
-            <li>Layered weapon sound design using MetaSounds</li>
-            <li>Distance-based gunfire audio</li>
-            <li>Weapon handling and reload foley</li>
-            <li>Voice management and profiling with Audio Insights</li>
-          </ul>
-          <div class="tags"><span>MetaSounds</span><span>Attenuation</span><span>Concurrency</span><span>Animation Notifies</span></div>
-          <a class="more yt-link" data-video="bodycam" href="#" target="_blank" rel="noopener">View breakdown on YouTube →</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="video" data-video="convergence" data-title="Convergence character audio pipeline"></div>
-        <div class="body">
-          <div class="meta"><span>Team project, unreleased · UE 5.8</span><span>60–90 s</span></div>
-          <h3>Convergence – Character Audio System</h3>
-          <p class="credit">Audio System Design &amp; Implementation · Team Project</p>
-          <ul>
-            <li>Data-driven audio system for multiple enemy characters</li>
-            <li>Reusable animation-based audio triggers</li>
-            <li>Character-specific sound assignment through Data Assets</li>
-            <li>Scalable implementation without modifying Blueprint graphs for each new enemy</li>
-          </ul>
-          <div class="tags"><span>Unreal Engine 5</span><span>Blueprint</span><span>Data Assets</span></div>
-          <a class="more yt-link" data-video="convergence" href="#" target="_blank" rel="noopener">View breakdown on YouTube →</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="video" data-video="yashika" data-title="Convergence Yashika boss sound design"></div>
-        <div class="body">
-          <div class="meta"><span>Team project, unreleased · UE 5.8</span><span>60–90 s</span></div>
-          <h3>Convergence – Yashika Boss</h3>
-          <p class="credit">Sound Design &amp; Implementation · Team Project</p>
-          <ul>
-            <li>Sound design for boss attacks and abilities</li>
-            <li>Layered sound effects created in REAPER</li>
-            <li>Audio implementation through animation and projectile events</li>
-          </ul>
-          <div class="tags"><span>REAPER</span><span>Unreal Engine 5</span><span>MetaSounds</span></div>
-          <a class="more yt-link" data-video="yashika" href="#" target="_blank" rel="noopener">View breakdown on YouTube →</a>
-        </div>
-      </article>
-
-    </div>
+  <div class="intro-text">
+    <p>I'm an audio designer with professional experience in games and animation, specializing in sound design, dialogue editing, and in-engine audio implementation.</p>
+    <p class="inline-links">
+      <a href="mailto:chobj555@gmail.com">chobj555@gmail.com</a>
+      <a href="https://www.linkedin.com/in/beomjun-cho-429345217/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+    </p>
   </div>
 </section>
 
-<section id="professional" class="band">
-  <div class="wrap stack">
-    <div class="head"><h2><span class="idx">02</span>Professional Experience</h2></div>
-    <div class="showcases">
+<section id="work" class="wrap section" aria-labelledby="work-title">
+  <h2 id="work-title">Selected Work</h2>
 
-      <article class="showcase">
-        <div class="sc-head"><h3 class="sc-title">Game</h3><span class="muted small">2 projects</span></div>
-        <div class="frame">
-          <div class="carousel" aria-roledescription="carousel" aria-label="Game work" tabindex="0">
-            <div class="slide" data-credit="© Cold Symmetry / Playstack" data-name="Mortal Shell II"><img src="images/mortal-shell-ii.jpg" alt="Mortal Shell II key art" loading="lazy"></div>
-            <div class="slide" data-credit="© 2TG Entertainment" data-name="To The Grave: The Wildlands of Faenora"><img src="images/to-the-grave.jpg" alt="To The Grave: The Wildlands of Faenora key art" loading="lazy"></div>
-          </div>
-        </div>
-        <p class="slide-credit">© Cold Symmetry / Playstack</p>
-        <div class="panels">
-          <div class="panel">
-            <h4><em>Mortal Shell II</em></h4>
-            <p class="muted">Cold Symmetry (Remote) · Dialogue Designer, Contract · 2026</p>
-            <div class="status"><span class="pill solid">Shipped Aug 2026</span><span class="muted small">PC, PS5, Xbox Series X|S</span></div>
-            <ul>
-              <li>Handled dialogue editing, cleanup, processing, and QA, implemented in Unreal Engine 5</li>
-              <li>Designed and implemented SFX for Shell Memories (interactive cinematic sequences), plus dungeon and UI sounds, in UE5 Blueprints</li>
-              <li>Managed asset revisions and Perforce deliveries with developers and audio leads</li>
-            </ul>
-          </div>
-          <div class="panel">
-            <h4><em>To The Grave: The Wildlands of Faenora</em></h4>
-            <p class="muted">2TG Entertainment (Remote) · Technical Sound Designer · 2025</p>
-            <div class="status"><span class="pill">In development</span><span class="muted small">Unity + FMOD</span></div>
-            <ul>
-              <li>Implemented gameplay audio and adaptive music in Unity and FMOD, driven by game states and events</li>
-              <li>Troubleshot audio integration with developers and documented implementation references</li>
-            </ul>
-          </div>
-        </div>
-        <div class="dots" role="group" aria-label="Choose a game"></div>
-      </article>
+  <article class="project">
+    <div class="media">
+      <div class="video" data-video="bodycam" data-title="Military FPS weapon audio demo">
+        <img src="images/military-fps-capture.jpg" alt="First-person view of the rifle on a test range in Unreal Engine 5" width="1280" height="720">
+      </div>
+      <p class="media-note">Still from the in-progress capture. Video coming soon.</p>
+    </div>
+    <div class="info">
+      <h3>Military FPS – Weapon Audio</h3>
+      <p class="role">Sound Design &amp; Technical Implementation · Unreal Engine 5</p>
+      <ul>
+        <li>Layered weapon sound design using MetaSounds</li>
+        <li>Distance-based gunfire audio</li>
+        <li>Weapon handling and reload foley</li>
+        <li>Voice management and profiling with Audio Insights</li>
+      </ul>
+      <p class="tools">MetaSounds, Attenuation, Concurrency, Animation Notifies</p>
+      <p class="context">Personal tech demo in UE 5.8. Base kit: BodycamFPSKit (Marketplace); audio design and implementation are mine.</p>
+      <a class="text-link yt-link" data-video="bodycam" href="#" target="_blank" rel="noopener">Watch the breakdown on YouTube</a>
+    </div>
+  </article>
 
-      <article class="showcase">
-        <div class="sc-head"><h3 class="sc-title">Animation</h3><span class="muted small">5 projects</span></div>
-        <div class="frame">
-          <div class="carousel" aria-roledescription="carousel" aria-label="Animation work" tabindex="0">
-            <a class="slide" href="https://www.viki.com/tv/41671c-the-painted-soul" target="_blank" rel="noopener" data-credit="Image: Viki" data-watch="Watch on Viki" data-name="The Painted Soul"><img src="images/cic-painted-soul.jpg" alt="" loading="lazy"><span class="slide-title">The Painted Soul</span></a>
-            <a class="slide" href="https://www.youtube.com/watch?v=BNZG_dMIhH8" target="_blank" rel="noopener" data-credit="Image: SeAH Group" data-watch="Watch the film" data-name="Steel Hug"><img src="images/cic-seah-steel-hug.jpg" alt="" loading="lazy"><span class="slide-title">Steel Hug</span></a>
-            <a class="slide" href="https://www.youtube.com/watch?v=3oCxn212Bu4" target="_blank" rel="noopener" data-credit="© CJ ENM" data-watch="Watch the trailer" data-name="Shinbi’s Haunted House: One More Summon"><img src="images/cic-shinbi-one-more-summon.jpg" alt="" loading="lazy"><span class="slide-title">Shinbi’s Haunted House: One More Summon</span></a>
-            <a class="slide" href="https://www.youtube.com/watch?v=uq1Rkr5A7dI" target="_blank" rel="noopener" data-credit="© TVING" data-watch="Watch the trailer" data-name="Terror Man"><img src="images/cic-terror-man.jpg" alt="" loading="lazy"><span class="slide-title">Terror Man</span></a>
-            <a class="slide" href="https://welcon.kocca.kr/en/directory/content/supertrons--9343" target="_blank" rel="noopener" data-credit="© Sunwoo &amp; Company" data-watch="View the project" data-name="Supertrons"><img src="images/cic-supertrons.jpg" alt="" loading="lazy"><span class="slide-title">Supertrons</span></a>
-          </div>
-        </div>
-        <p class="slide-credit">Image: Viki</p>
-        <div class="panels">
-          <div class="panel">
-            <h4>CIC Media</h4>
-            <p class="muted">CIC Media (Remote) · Sound Designer · 2024 – present</p>
-            <div class="status"><span class="pill">Animation</span><span class="muted small">Linear post</span></div>
-            <ul>
-              <li>Designed and edited SFX for animated films, trailers, episodes, and branded content</li>
-              <li>Edited and mixed broadcast-ready audio across multiple projects on production deadlines</li>
-              <li>Recorded and edited voice-over for animation</li>
-            </ul>
-            <a class="watch" href="https://www.viki.com/tv/41671c-the-painted-soul" target="_blank" rel="noopener">Watch on Viki <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-        <div class="dots" role="group" aria-label="Choose a project"></div>
-      </article>
+  <article class="project">
+    <div class="media">
+      <div class="video" data-video="convergence" data-title="Convergence character audio system"></div>
+    </div>
+    <div class="info">
+      <h3>Convergence – Character Audio System</h3>
+      <p class="role">Audio System Design &amp; Implementation · Team Project</p>
+      <ul>
+        <li>Data-driven audio system for multiple enemy characters</li>
+        <li>Reusable animation-based audio triggers</li>
+        <li>Character-specific sound assignment through Data Assets</li>
+        <li>New enemies need no changes to Blueprint graphs</li>
+      </ul>
+      <p class="tools">Unreal Engine 5, Blueprint, Data Assets</p>
+      <p class="context">Unreleased team project in UE 5.8.</p>
+      <a class="text-link yt-link" data-video="convergence" href="#" target="_blank" rel="noopener">Watch the breakdown on YouTube</a>
+    </div>
+  </article>
 
+  <article class="project">
+    <div class="media">
+      <div class="video" data-video="yashika" data-title="Convergence Yashika boss sound design"></div>
+    </div>
+    <div class="info">
+      <h3>Convergence – Yashika Boss</h3>
+      <p class="role">Sound Design &amp; Implementation · Team Project</p>
+      <ul>
+        <li>Sound design for boss attacks and abilities</li>
+        <li>Layered sound effects created in REAPER</li>
+        <li>Implemented through animation and projectile events</li>
+      </ul>
+      <p class="tools">REAPER, Unreal Engine 5, MetaSounds</p>
+      <p class="context">Unreleased team project in UE 5.8.</p>
+      <a class="text-link yt-link" data-video="yashika" href="#" target="_blank" rel="noopener">Watch the breakdown on YouTube</a>
+    </div>
+  </article>
+</section>
+
+<section id="experience" class="wrap section" aria-labelledby="experience-title">
+  <h2 id="experience-title">Professional Experience</h2>
+
+  <h3 class="subhead">Games</h3>
+  <div class="games">
+    <article class="job">
+      <figure class="art">
+        <img src="images/mortal-shell-ii.jpg" alt="Mortal Shell II key art" width="460" height="215" loading="lazy">
+        <figcaption>© Cold Symmetry / Playstack</figcaption>
+      </figure>
+      <h4><em>Mortal Shell II</em></h4>
+      <p class="job-meta">Cold Symmetry (Remote) · Dialogue Designer, Contract · 2026</p>
+      <p class="job-status">Shipped August 2026 · PC, PS5, Xbox Series X|S</p>
+      <ul>
+        <li>Handled dialogue editing, cleanup, processing, and QA, implemented in Unreal Engine 5</li>
+        <li>Designed and implemented SFX for Shell Memories (interactive cinematic sequences), plus dungeon and UI sounds, in UE5 Blueprints</li>
+        <li>Managed asset revisions and Perforce deliveries with developers and audio leads</li>
+      </ul>
+    </article>
+    <article class="job">
+      <figure class="art">
+        <img src="images/to-the-grave.jpg" alt="To The Grave: The Wildlands of Faenora key art" width="616" height="353" loading="lazy">
+        <figcaption>© 2TG Entertainment</figcaption>
+      </figure>
+      <h4><em>To The Grave: The Wildlands of Faenora</em></h4>
+      <p class="job-meta">2TG Entertainment (Remote) · Technical Sound Designer · 2025</p>
+      <p class="job-status">In development</p>
+      <ul>
+        <li>Implemented gameplay audio and adaptive music in Unity and FMOD, driven by game states and events</li>
+        <li>Troubleshot audio integration with developers and documented implementation references</li>
+      </ul>
+    </article>
+  </div>
+
+  <h3 class="subhead">Animation</h3>
+  <article class="studio">
+    <div class="studio-head">
+      <div>
+        <h4>CIC Media (Remote)</h4>
+        <p class="job-meta">Sound Designer · 2024 – present</p>
+      </div>
+      <ul>
+        <li>Designed and edited SFX for animated films, trailers, episodes, and branded content</li>
+        <li>Edited and mixed broadcast-ready audio across multiple projects on production deadlines</li>
+        <li>Recorded and edited voice-over for animation</li>
+      </ul>
+    </div>
+    <h5 class="credits-title">Selected Credits</h5>
+    <ul class="credits">
+      <li>
+        <img src="images/cic-painted-soul.jpg" alt="The Painted Soul key art" width="960" height="540" loading="lazy">
+        <a href="https://www.viki.com/tv/41671c-the-painted-soul" target="_blank" rel="noopener">The Painted Soul</a>
+        <span class="src">Image: Viki</span>
+      </li>
+      <li>
+        <img src="images/cic-seah-steel-hug.jpg" alt="Steel Hug still" width="960" height="540" loading="lazy">
+        <a href="https://www.youtube.com/watch?v=BNZG_dMIhH8" target="_blank" rel="noopener">Steel Hug</a>
+        <span class="src">Image: SeAH Group</span>
+      </li>
+      <li>
+        <img src="images/cic-shinbi-one-more-summon.jpg" alt="Shinbi’s Haunted House: One More Summon poster" width="960" height="540" loading="lazy">
+        <a href="https://www.youtube.com/watch?v=3oCxn212Bu4" target="_blank" rel="noopener">Shinbi’s Haunted House: One More Summon</a>
+        <span class="src">© CJ ENM</span>
+      </li>
+      <li>
+        <img src="images/cic-terror-man.jpg" alt="Terror Man key art" width="960" height="540" loading="lazy">
+        <a href="https://www.youtube.com/watch?v=uq1Rkr5A7dI" target="_blank" rel="noopener">Terror Man</a>
+        <span class="src">© TVING</span>
+      </li>
+      <li>
+        <img src="images/cic-supertrons.jpg" alt="Supertrons poster" width="960" height="540" loading="lazy">
+        <a href="https://welcon.kocca.kr/en/directory/content/supertrons--9343" target="_blank" rel="noopener">Supertrons</a>
+        <span class="src">© Sunwoo &amp; Company</span>
+      </li>
+    </ul>
+  </article>
+</section>
+
+<section id="skills" class="wrap section" aria-labelledby="skills-title">
+  <h2 id="skills-title">Skills &amp; Tools</h2>
+  <div class="skills">
+    <div>
+      <h3>Game Audio Implementation</h3>
+      <ul class="plain">
+        <li>Unreal Engine 5</li>
+        <li>MetaSounds</li>
+        <li>Blueprint</li>
+        <li>Audio Insights (voice management, profiling)</li>
+        <li>Unity</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Sound Design &amp; Audio Production</h3>
+      <ul class="plain">
+        <li>Sound effects design</li>
+        <li>Dialogue editing</li>
+        <li>Audio editing and mixing</li>
+        <li>REAPER</li>
+        <li>Pro Tools</li>
+        <li>iZotope RX</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Middleware</h3>
+      <ul class="plain">
+        <li>FMOD</li>
+        <li>Wwise</li>
+      </ul>
+      <p class="level">Working knowledge</p>
+    </div>
+    <div>
+      <h3>Version Control</h3>
+      <ul class="plain">
+        <li>Perforce</li>
+        <li>Git</li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section id="skills" class="band">
-  <div class="wrap stack">
-    <div class="head">
-      <h2><span class="idx">03</span>Technical Skills</h2>
-    </div>
-    <div class="skills">
-      <div class="skill">
-        <div class="skill-head"><span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h1M7 8v8M11 4v16M15 7v10M19 10v4"/></svg></span><h3>Sound Design</h3></div>
-        <div class="chips"><span>Sound effects design</span><span>Dialogue editing</span><span>Audio editing &amp; mixing</span></div>
-      </div>
-      <div class="skill">
-        <div class="skill-head"><span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 10l-2 2 2 2M16 10l2 2-2 2M13 9l-2 6"/></svg></span><h3>Game Audio Implementation</h3></div>
-        <div class="chips"><span>Unreal Engine 5</span><span>MetaSounds</span><span>Blueprint</span><span>Unity</span></div>
-      </div>
-      <div class="skill">
-        <div class="skill-head"><span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16M12 4v16M18 4v16"/><circle cx="6" cy="14" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="18" cy="16" r="2"/></svg></span><h3>Audio Tools</h3></div>
-        <div class="chips"><span>REAPER</span><span>Pro Tools</span><span>iZotope RX</span></div>
-      </div>
-      <div class="skill">
-        <div class="skill-head"><span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><h3>Middleware</h3></div>
-        <span class="label">Working knowledge</span><div class="chips"><span>FMOD</span><span>Wwise</span></div>
-      </div>
-      <div class="skill">
-        <div class="skill-head"><span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10M18 10c0 4-6 3-12 7"/></svg></span><h3>Version Control</h3></div>
-        <div class="chips"><span>Perforce</span><span>Git</span></div>
-      </div>
-      <div class="skill">
-        <div class="skill-head"><span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span><h3>Audio Debugging</h3></div>
-        <div class="chips"><span>Audio Insights</span><span>Voice management</span></div>
-      </div>
-    </div>
-  </div>
+<section id="contact" class="wrap section" aria-labelledby="contact-title">
+  <h2 id="contact-title">Contact</h2>
+  <dl class="contact">
+    <div><dt>Email</dt><dd><a href="mailto:chobj555@gmail.com">chobj555@gmail.com</a></dd></div>
+    <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/beomjun-cho-429345217/" target="_blank" rel="noopener">linkedin.com/in/beomjun-cho-429345217</a></dd></div>
+    <div class="resume-row"><dt>Resume</dt><dd><a href="resume.pdf" target="_blank" rel="noopener">Download PDF</a></dd></div>
+    <div><dt>Location</dt><dd>Metro Vancouver, BC, Canada</dd></div>
+  </dl>
 </section>
+
 </main>
 
-<footer id="contact">
-  <div class="wrap cta">
-    <div class="cta-text">
-      <p class="kicker">04 · Contact</p>
-      <h2 class="talk">Contact</h2>
-      <p class="cta-sub">Based in Metro Vancouver, BC, Canada.<br>Open to Audio Designer and Technical Sound Designer opportunities.</p>
-    </div>
-    <div class="cta-actions">
-      <a class="btn solid big" href="mailto:chobj555@gmail.com"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>chobj555@gmail.com</a>
-      <div class="actions">
-        <a class="btn" href="https://www.linkedin.com/in/beomjun-cho-429345217/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
-        <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
-      </div>
-    </div>
-  </div>
-  <div class="wrap base">
-    <span>© 2026 Beomjun Cho</span>
-    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
-  </div>
+<footer class="wrap site-footer">
+  <p>© 2026 Beomjun Cho</p>
 </footer>
 
-<script src="site.js?v=20261217-7"></script>
+<script src="site.js?v=20261217-8"></script>
 </body>
 </html>
