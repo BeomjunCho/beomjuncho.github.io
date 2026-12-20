@@ -5,9 +5,10 @@
   // With an ID, the frame becomes a play button that opens a large player, and its YouTube link shows.
   // Without one, the frame keeps its still (or a placeholder) with "Video coming soon", and the link stays hidden.
   const VIDEOS = {
-    bodycam: '',
-    convergence: '',
-    yashika: ''
+    bodycam: 'OatZGNegVo0',
+    rifle_breakdown: '',   // Rifle MetaSound breakdown (narrated), linked under the Military FPS card
+    convergence: '7zyOQd3NdAM',
+    yashika: 'T5CX3phPY74'
   };
 
   // Large player: the iframe is created on open and removed on close, so nothing plays in the background.
