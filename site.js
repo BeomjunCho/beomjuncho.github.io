@@ -8,7 +8,7 @@
     bodycam: 'OatZGNegVo0',
     rifle_breakdown: '',   // Rifle MetaSound breakdown (narrated), linked under the Military FPS card
     convergence: 'X-BM6q93GEs',
-    yashika: 'T5CX3phPY74'
+    yashika: 'WGdpYryIj4E'
   };
 
   // Large player: the iframe is created on open and removed on close, so nothing plays in the background.
