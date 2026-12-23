@@ -8,7 +8,8 @@
     bodycam: 'OatZGNegVo0',
     rifle_breakdown: '',   // Rifle MetaSound breakdown (narrated), linked under the Military FPS card
     convergence: 'X-BM6q93GEs',
-    yashika: 'WGdpYryIj4E'
+    yashika: 'WGdpYryIj4E',
+    vo: '2EoqZA6DSM8'
   };
 
   // Large player: the iframe is created on open and removed on close, so nothing plays in the background.
@@ -99,7 +100,7 @@
 
   // Games slider: < > move one card at a time; buttons dim at either end and sit level with the key art.
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  for (const slider of document.querySelectorAll('.slider')) {
+  for (const slider of document.querySelectorAll('.slider:not(.loop)')) {
     const track = slider.querySelector('.jobs');
     const prev = slider.querySelector('.slide-btn.prev');
     const next = slider.querySelector('.slide-btn.next');
@@ -125,6 +126,51 @@
     update();
   }
 
+  // Selected Work carousel: < > or a swipe moves one card, and it loops. The card that leaves one end is moved
+  // to the other end of the track, so there are no duplicates. Cards outside the view are inert.
+  for (const slider of document.querySelectorAll('.slider.loop')) {
+    const view = slider.querySelector('.cards-view');
+    const track = slider.querySelector('.cards');
+    const gap = () => parseFloat(getComputedStyle(track).columnGap) || 0;
+    const step = () => track.firstElementChild.getBoundingClientRect().width + gap();
+    let settle = null;
+    const update = () => {
+      const shown = Math.max(1, Math.round((view.clientWidth + gap()) / step()));
+      [...track.children].forEach((card, i) => { card.inert = i >= shown; });
+      const v = track.querySelector('.video').getBoundingClientRect();
+      slider.style.setProperty('--arrow-y', Math.round(track.getBoundingClientRect().top - slider.getBoundingClientRect().top + v.height / 2) + 'px');
+    };
+    const move = dir => {
+      if (settle) settle();   // a quick second click completes the running step first
+      const w = step();
+      if (dir < 0) track.prepend(track.lastElementChild);
+      const slide = track.animate(
+        dir > 0 ? [{ transform: 'none' }, { transform: `translateX(${-w}px)` }] : [{ transform: `translateX(${-w}px)` }, { transform: 'none' }],
+        { duration: reduce ? 0 : 420, easing: 'cubic-bezier(.3, .7, .2, 1)', fill: 'forwards' });
+      settle = () => {
+        settle = null;
+        slide.onfinish = null;
+        if (dir > 0) track.append(track.firstElementChild);
+        slide.cancel();
+        update();
+      };
+      slide.onfinish = settle;
+    };
+    slider.querySelector('.prev').addEventListener('click', () => move(-1));
+    slider.querySelector('.next').addEventListener('click', () => move(1));
+    let start = null;
+    view.addEventListener('touchstart', e => { start = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
+    view.addEventListener('touchend', e => {
+      if (!start) return;
+      const dx = e.changedTouches[0].clientX - start.clientX, dy = e.changedTouches[0].clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) move(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    if ('ResizeObserver' in window) new ResizeObserver(() => { if (!settle) update(); }).observe(view);
+    addEventListener('load', update);
+    update();
+  }
+
   // Soft spotlight that follows the pointer on cards.
   for (const el of document.querySelectorAll('.card, .job, .studio, .skill')) {
     el.addEventListener('pointermove', e => {
@@ -135,7 +181,7 @@
   }
 
   // Light fade-in for the work cards only.
-  const items = document.querySelectorAll('.card');
+  const items = document.querySelectorAll('.card:not([inert])');
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const io = new IntersectionObserver(entries => {
       for (const en of entries) if (en.isIntersecting) {

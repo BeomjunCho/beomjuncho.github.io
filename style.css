@@ -114,9 +114,12 @@ nav a.btn { padding: 10px 18px; margin-left: 8px; }
 .card:hover::after, .job:hover::after, .studio:hover::after, .skill:hover::after { opacity: 1; }
 .card:hover, .job:hover { transform: translateY(-3px); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9); }
 
-/* Selected Work: three cards */
+/* Selected Work: a looping row of cards, three in view; without JS it is a plain grid */
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .card { display: flex; flex-direction: column; overflow: hidden; }
+.js .cards-view { overflow: hidden; overflow: clip; touch-action: pan-y; padding-block: 6px 12px; margin-block: -6px -12px; }
+.js .loop .cards { --n: 3; display: flex; }
+.js .loop .card { flex: 0 0 calc((100% - 24px * (var(--n) - 1)) / var(--n)); }
 .card .body { padding: 26px; display: flex; flex-direction: column; gap: 16px; flex-grow: 1; }
 /* Discipline tags at the top of each work card: bigger than the tool tags, coloured per field */
 .field { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: -4px; }
@@ -124,6 +127,7 @@ nav a.btn { padding: 10px 18px; margin-left: 8px; }
 .field span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .field .sd { color: #FFC266; background: rgba(240, 169, 59, 0.12); border-color: rgba(240, 169, 59, 0.38); }
 .field .ta { color: #6FDCCB; background: rgba(78, 205, 186, 0.11); border-color: rgba(78, 205, 186, 0.36); }
+.field .dx { color: #B9B4FF; background: rgba(150, 140, 255, 0.12); border-color: rgba(150, 140, 255, 0.4); }
 .meta { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: 0.02em; }
 .card h3 { font-size: 23px; line-height: 1.2; }
 .credit { margin-top: -6px; font-size: 16px; font-weight: 600; color: var(--accent); }
@@ -226,12 +230,14 @@ footer { position: relative; overflow: hidden; border-top: 1px solid var(--line)
 @media (max-width: 1020px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .js .loop .cards { --n: 2; }
   .credits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .studio-head { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 860px) { .jobs > .job { flex-basis: 100%; } }
 @media (max-width: 760px) {
   .cards, .skills { grid-template-columns: minmax(0, 1fr); }
+  .js .loop .cards { --n: 1; }
   nav a:not(.btn) { padding: 8px 10px; }
 }
 @media (max-width: 600px) {
