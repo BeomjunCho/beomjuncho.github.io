@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261223-1">
+<link rel="stylesheet" href="style.css?v=20261223-2">
 </head>
 <body>
 
@@ -67,10 +67,30 @@
       <p class="muted play-hint" hidden>Select a video to open it in a larger player.</p>
     </div>
     <div class="slider loop">
-    <button class="slide-btn prev" type="button" aria-label="Previous work" aria-controls="work-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <button class="slide-btn next" type="button" aria-label="Next work" aria-controls="work-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="slide-btn prev" type="button" aria-label="Previous work" aria-controls="work-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4.5M11 5.5L4.5 12l6.5 6.5"/></svg></button>
+    <button class="slide-btn next" type="button" aria-label="Next work" aria-controls="work-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15.5M13 5.5l6.5 6.5-6.5 6.5"/></svg></button>
     <div class="cards-view">
     <div class="cards" id="work-track" role="region" aria-label="Selected work">
+
+      <article class="card">
+        <div class="video" data-video="vo" data-title="Voice-over dialogue editing">
+          <img src="images/vo-dialogue-editing.jpg" alt="Waveforms of the same voice line, raw above mastered" width="1280" height="720">
+        </div>
+        <div class="body">
+          <div class="field"><span class="dx">Dialogue</span></div>
+          <p class="meta">Personal demo · REAPER</p>
+          <h3>Voice-Over – Dialogue Editing</h3>
+          <p class="credit">Editing, Processing &amp; Mastering</p>
+          <ul>
+            <li>Noise removal in RX and off-mic correction</li>
+            <li>Tonal balance, vocal presence and dynamic control</li>
+            <li>Resonance control and mastering for vocal clarity</li>
+            <li>Raw vs. mastered comparison at the end</li>
+          </ul>
+          <div class="tags"><span>REAPER</span><span>iZotope RX</span><span>FabFilter</span><span>soothe2</span></div>
+          <a class="more yt-link" data-video="vo" href="#" target="_blank" rel="noopener">View breakdown on YouTube <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
 
       <article class="card">
         <div class="video" data-video="bodycam" data-title="Military FPS weapon audio demo">
@@ -88,7 +108,7 @@
             <li>Voice management with Concurrency and Attenuation</li>
           </ul>
           <div class="tags"><span>MetaSounds</span><span>Attenuation</span><span>Concurrency</span><span>Animation Notifies</span></div>
-          <a class="more yt-link" data-video="rifle_breakdown" href="#" target="_blank" rel="noopener">Watch the MetaSound breakdown (2 min, narrated) <span aria-hidden="true">↗</span></a>
+          <a class="more yt-link" data-video="bodycam" href="#" target="_blank" rel="noopener">View breakdown on YouTube <span aria-hidden="true">↗</span></a>
         </div>
       </article>
 
@@ -127,26 +147,6 @@
         </div>
       </article>
 
-      <article class="card">
-        <div class="video" data-video="vo" data-title="Voice-over dialogue editing">
-          <img src="images/vo-dialogue-editing.jpg" alt="Waveforms of the same voice line, raw above mastered" width="1280" height="720">
-        </div>
-        <div class="body">
-          <div class="field"><span class="dx">Dialogue</span></div>
-          <p class="meta">Personal demo · REAPER</p>
-          <h3>Voice-Over – Dialogue Editing</h3>
-          <p class="credit">Editing, Processing &amp; Mastering</p>
-          <ul>
-            <li>Noise removal in RX and off-mic correction</li>
-            <li>Tonal balance, vocal presence and dynamic control</li>
-            <li>Resonance control and mastering for vocal clarity</li>
-            <li>Raw vs. mastered comparison at the end</li>
-          </ul>
-          <div class="tags"><span>REAPER</span><span>iZotope RX</span><span>FabFilter</span><span>soothe2</span></div>
-          <a class="more yt-link" data-video="vo" href="#" target="_blank" rel="noopener">View breakdown on YouTube <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-
     </div>
     </div>
     </div>
@@ -160,8 +160,8 @@
     <div class="group-block">
       <h3 class="sc-title">Games</h3>
       <div class="slider">
-      <button class="slide-btn prev" type="button" aria-label="Previous game" aria-controls="games-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button class="slide-btn next" type="button" aria-label="Next game" aria-controls="games-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="slide-btn prev" type="button" aria-label="Previous game" aria-controls="games-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4.5M11 5.5L4.5 12l6.5 6.5"/></svg></button>
+      <button class="slide-btn next" type="button" aria-label="Next game" aria-controls="games-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15.5M13 5.5l6.5 6.5-6.5 6.5"/></svg></button>
       <div class="jobs" id="games-track" role="region" aria-label="Games" tabindex="0">
         <article class="job">
           <figure class="art">
@@ -331,6 +331,6 @@
   </div>
 </dialog>
 
-<script src="site.js?v=20261223-1"></script>
+<script src="site.js?v=20261223-2"></script>
 </body>
 </html>

@@ -6,7 +6,6 @@
   // Without one, the frame keeps its still (or a placeholder) with "Video coming soon", and the link stays hidden.
   const VIDEOS = {
     bodycam: 'OatZGNegVo0',
-    rifle_breakdown: '',   // Rifle MetaSound breakdown (narrated), linked under the Military FPS card
     convergence: 'X-BM6q93GEs',
     yashika: 'WGdpYryIj4E',
     vo: '2EoqZA6DSM8'
@@ -98,8 +97,13 @@
     }
   }
 
-  // Games slider: < > move one card at a time; buttons dim at either end and sit level with the key art.
+  // Games slider: < > move one card at a time; buttons dim at either end and sit halfway down the cards.
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const centreArrows = (slider, el) =>   // offsets ignore hover and fade-in transforms
+    slider.style.setProperty('--arrow-y', Math.round(el.offsetTop + el.offsetHeight / 2) + 'px');
+  for (const btn of document.querySelectorAll('.slide-btn')) btn.addEventListener('click', () => {
+    if (!reduce) btn.animate([{ boxShadow: '0 0 0 0 rgba(240, 169, 59, 0.55)' }, { boxShadow: '0 0 0 20px rgba(240, 169, 59, 0)' }], { duration: 550, easing: 'ease-out' });
+  });
   for (const slider of document.querySelectorAll('.slider:not(.loop)')) {
     const track = slider.querySelector('.jobs');
     const prev = slider.querySelector('.slide-btn.prev');
@@ -112,11 +116,7 @@
       const max = track.scrollWidth - track.clientWidth;
       prev.disabled = track.scrollLeft <= 2;
       next.disabled = track.scrollLeft >= max - 2;
-      const art = track.querySelector('.art');
-      if (art) {
-        const a = art.getBoundingClientRect(), s = slider.getBoundingClientRect();
-        slider.style.setProperty('--arrow-y', Math.round(a.top - s.top + a.height / 2) + 'px');
-      }
+      centreArrows(slider, track.firstElementChild);
     };
     prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' }));
     next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }));
@@ -137,8 +137,7 @@
     const update = () => {
       const shown = Math.max(1, Math.round((view.clientWidth + gap()) / step()));
       [...track.children].forEach((card, i) => { card.inert = i >= shown; });
-      const v = track.querySelector('.video').getBoundingClientRect();
-      slider.style.setProperty('--arrow-y', Math.round(track.getBoundingClientRect().top - slider.getBoundingClientRect().top + v.height / 2) + 'px');
+      centreArrows(slider, track.firstElementChild);
     };
     const move = dir => {
       if (settle) settle();   // a quick second click completes the running step first
@@ -146,12 +145,19 @@
       if (dir < 0) track.prepend(track.lastElementChild);
       const slide = track.animate(
         dir > 0 ? [{ transform: 'none' }, { transform: `translateX(${-w}px)` }] : [{ transform: `translateX(${-w}px)` }, { transform: 'none' }],
-        { duration: reduce ? 0 : 420, easing: 'cubic-bezier(.3, .7, .2, 1)', fill: 'forwards' });
+        { duration: reduce ? 0 : 560, easing: 'cubic-bezier(.22, .8, .2, 1)', fill: 'forwards' });
+      // The card leaving shrinks and fades while the one arriving grows into place.
+      const shown = [...track.children].filter(c => !c.inert).length;
+      const small = { opacity: 0, scale: '0.9' }, full = { opacity: 1, scale: '1' };
+      const leaving = track.children[dir > 0 ? 0 : shown], arriving = track.children[dir > 0 ? shown : 0];
+      const fades = reduce ? [] : [leaving.animate([full, small], { duration: 420, easing: 'ease-out', fill: 'forwards' }),
+        arriving.animate([small, full], { duration: 560, easing: 'cubic-bezier(.22, .8, .2, 1)', fill: 'forwards' })];
       settle = () => {
         settle = null;
         slide.onfinish = null;
         if (dir > 0) track.append(track.firstElementChild);
         slide.cancel();
+        for (const f of fades) f.cancel();
         update();
       };
       slide.onfinish = settle;

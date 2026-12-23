@@ -146,14 +146,30 @@ nav a.btn { padding: 10px 18px; margin-left: 8px; }
 .jobs::-webkit-scrollbar { display: none; }
 .jobs:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: calc(var(--r) + 4px); }
 .jobs > .job { flex: 0 0 calc((100% - 24px) / 2); scroll-snap-align: start; }
-.slide-btn { display: none; position: absolute; top: var(--arrow-y, 50%); z-index: 3; width: 48px; height: 48px; margin-top: -24px; place-items: center; padding: 0; border: 1px solid var(--line2); border-radius: 50%; background: rgba(21, 23, 26, 0.9); backdrop-filter: blur(6px); color: var(--ink); cursor: pointer; box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.9); transition: border-color 200ms, color 200ms, opacity 200ms, transform 200ms; }
+/* Side arrows, halfway down the cards: a dark disc with an amber gradient ring that fills on hover */
+.slide-btn { display: none; position: absolute; top: var(--arrow-y, 50%); z-index: 3; width: 44px; height: 44px; margin-top: -22px; place-items: center; padding: 0; border: 1.5px solid transparent; border-radius: 50%; color: #FFC266; cursor: pointer;
+  background: linear-gradient(160deg, #22252A, #101214) padding-box, linear-gradient(140deg, #FFD27A, rgba(240, 169, 59, 0.28) 45%, #FF7A3D) border-box;
+  box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.95), 0 0 24px -6px rgba(240, 169, 59, 0.35); transition: color 200ms, opacity 200ms, transform 260ms cubic-bezier(.3, 1.5, .5, 1), box-shadow 260ms; }
 .js .slide-btn { display: grid; }
-.slide-btn.prev { left: -24px; }
-.slide-btn.next { right: -24px; }
-.slide-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.slide-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); transform: scale(1.06); }
-.slide-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.slide-btn:disabled { opacity: 0.3; cursor: default; }
+.slide-btn.prev { left: -27px; --nudge: -3px; }
+.slide-btn.next { right: -27px; --nudge: 3px; }
+.slide-btn::before { content: ""; position: absolute; inset: -1.5px; border-radius: 50%; background: var(--grad); opacity: 0; transition: opacity 220ms; }
+.slide-btn svg { position: relative; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 260ms cubic-bezier(.3, 1.5, .5, 1); }
+.slide-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 50%; }
+.slide-btn:disabled { opacity: 0.3; cursor: default; box-shadow: none; }
+@media (hover: hover) {
+  .slide-btn:hover:not(:disabled) { color: #141210; transform: scale(1.1); box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.95), 0 0 38px -4px rgba(240, 169, 59, 0.7); }
+  .slide-btn:hover:not(:disabled)::before { opacity: 1; }
+  .slide-btn:hover:not(:disabled) svg { transform: translateX(var(--nudge)); }
+}
+.slide-btn:active:not(:disabled) { transform: scale(0.94); }
+/* Wide screens have room for the arrows beside the cards instead of on their edge */
+@media (min-width: 1360px) {
+  .slide-btn { width: 56px; height: 56px; margin-top: -28px; }
+  .slide-btn.prev { left: -78px; }
+  .slide-btn.next { right: -78px; }
+  .slide-btn svg { width: 25px; height: 25px; }
+}
 .job { display: flex; flex-direction: column; overflow: hidden; }
 .art { border-bottom: 1px solid var(--line); overflow: hidden; background: var(--raised); }
 .art img { width: 100%; aspect-ratio: 460 / 215; object-fit: cover; object-position: center top; transition: transform 700ms cubic-bezier(.2, .7, .2, 1); }
@@ -252,9 +268,10 @@ footer { position: relative; overflow: hidden; border-top: 1px solid var(--line)
   .credits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
   .cta { padding-block: 72px 48px; }
   .cta-sub { font-size: 17px; }
-  .slide-btn { width: 42px; height: 42px; margin-top: -21px; }
-  .slide-btn.prev { left: -10px; }
-  .slide-btn.next { right: -10px; }
+  .slide-btn { width: 36px; height: 36px; margin-top: -18px; }   /* stays inside the card's side padding, clear of the text */
+  .slide-btn.prev { left: -18px; }
+  .slide-btn.next { right: -18px; }
+  .slide-btn svg { width: 18px; height: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html, .jobs { scroll-behavior: auto; }
