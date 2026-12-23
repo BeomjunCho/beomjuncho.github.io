@@ -8,7 +8,17 @@
     bodycam: 'OatZGNegVo0',
     convergence: 'X-BM6q93GEs',
     yashika: 'WGdpYryIj4E',
-    vo: '2EoqZA6DSM8'
+    vo: '2EoqZA6DSM8',
+    mortalshell: 'kS5PiamQHcE'
+  };
+
+  // Direct links used on the resume: beomjuncho.github.io/#mortal-shell opens that video's player.
+  const LINKS = {
+    'mortal-shell': 'mortalshell',
+    'voice-over': 'vo',
+    'military-fps': 'bodycam',
+    'convergence': 'convergence',
+    'yashika': 'yashika'
   };
 
   // Large player: the iframe is created on open and removed on close, so nothing plays in the background.
@@ -27,12 +37,22 @@
     f.allowFullscreen = true;
     frame.replaceChildren(f);
     dialog.querySelector('.player-title').textContent = title;
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();
   };
   if (dialog) {
     dialog.querySelector('.player-close').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
-    dialog.addEventListener('close', () => frame.replaceChildren());
+    dialog.addEventListener('close', () => {
+      frame.replaceChildren();
+      if (LINKS[location.hash.slice(1)]) history.replaceState(null, '', location.pathname + location.search);
+    });
+  }
+
+  // Looping rows: a second copy of every card, so the faded neighbours on both sides always have a card to show.
+  // Copies are made before any listener is attached, so they work like the originals.
+  for (const track of document.querySelectorAll('.loop .cards, .loop .jobs')) {
+    track.append(...[...track.children].map(card => card.cloneNode(true)));
+    for (const img of track.querySelectorAll('img')) { img.loading = 'eager'; img.decoding = 'sync'; }
   }
 
   for (const box of document.querySelectorAll('.video[data-video]')) {
@@ -62,6 +82,16 @@
     btn.addEventListener('click', () => openPlayer(id, title));
     box.replaceChildren(btn);
   }
+
+  const openLinked = () => {
+    const key = LINKS[location.hash.slice(1)];
+    if (!key || !VIDEOS[key] || !dialog || !dialog.showModal) return;
+    const box = document.querySelector(`#work .video[data-video="${key}"]`);
+    document.querySelector('#work').scrollIntoView({ behavior: 'instant' });
+    openPlayer(VIDEOS[key], (box && box.dataset.title) || 'Video');
+  };
+  addEventListener('hashchange', openLinked);
+  openLinked();
 
   const hint = document.querySelector('.play-hint');
   if (hint && Object.values(VIDEOS).some(Boolean)) hint.hidden = false;
@@ -97,73 +127,56 @@
     }
   }
 
-  // Games slider: < > move one card at a time; buttons dim at either end and sit halfway down the cards.
+  // Selected Work and Games: < >, a swipe or a click on a faded neighbour moves one card, and the row never ends.
+  // Track order at rest: left neighbour, the --n cards in full view, right neighbour, then the rest out of sight.
+  // The card that leaves one end is moved to the other end. Everything outside the full view is inert.
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const centreArrows = (slider, el) =>   // offsets ignore hover and fade-in transforms
-    slider.style.setProperty('--arrow-y', Math.round(el.offsetTop + el.offsetHeight / 2) + 'px');
-  for (const btn of document.querySelectorAll('.slide-btn')) btn.addEventListener('click', () => {
-    if (!reduce) btn.animate([{ boxShadow: '0 0 0 0 rgba(240, 169, 59, 0.55)' }, { boxShadow: '0 0 0 20px rgba(240, 169, 59, 0)' }], { duration: 550, easing: 'ease-out' });
-  });
-  for (const slider of document.querySelectorAll('.slider:not(.loop)')) {
-    const track = slider.querySelector('.jobs');
-    const prev = slider.querySelector('.slide-btn.prev');
-    const next = slider.querySelector('.slide-btn.next');
-    const step = () => {
-      const card = track.firstElementChild;
-      return card.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0);
-    };
-    const update = () => {
-      const max = track.scrollWidth - track.clientWidth;
-      prev.disabled = track.scrollLeft <= 2;
-      next.disabled = track.scrollLeft >= max - 2;
-      centreArrows(slider, track.firstElementChild);
-    };
-    prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' }));
-    next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }));
-    track.addEventListener('scroll', update, { passive: true });
-    if ('ResizeObserver' in window) new ResizeObserver(update).observe(track);
-    addEventListener('load', update);
-    update();
-  }
-
-  // Selected Work carousel: < > or a swipe moves one card, and it loops. The card that leaves one end is moved
-  // to the other end of the track, so there are no duplicates. Cards outside the view are inert.
+  const small = { opacity: 0.75, scale: '0.95' }, full = { opacity: 1, scale: '1' };   // small matches [inert] in style.css
   for (const slider of document.querySelectorAll('.slider.loop')) {
     const view = slider.querySelector('.cards-view');
-    const track = slider.querySelector('.cards');
-    const gap = () => parseFloat(getComputedStyle(track).columnGap) || 0;
-    const step = () => track.firstElementChild.getBoundingClientRect().width + gap();
+    const track = view.firstElementChild;
+    const count = () => parseInt(getComputedStyle(slider).getPropertyValue('--n'), 10) || 1;
+    const step = () => track.children[1].offsetLeft - track.children[0].offsetLeft;
     let settle = null;
     const update = () => {
-      const shown = Math.max(1, Math.round((view.clientWidth + gap()) / step()));
-      [...track.children].forEach((card, i) => { card.inert = i >= shown; });
-      centreArrows(slider, track.firstElementChild);
+      const n = count(), first = track.children[1];
+      [...track.children].forEach((card, i) => { card.inert = i < 1 || i > n; });
+      slider.style.setProperty('--arrow-y', Math.round(view.offsetTop + first.offsetTop + first.offsetHeight / 2) + 'px');
     };
     const move = dir => {
       if (settle) settle();   // a quick second click completes the running step first
-      const w = step();
+      const w = step(), n = count();
       if (dir < 0) track.prepend(track.lastElementChild);
-      const slide = track.animate(
-        dir > 0 ? [{ transform: 'none' }, { transform: `translateX(${-w}px)` }] : [{ transform: `translateX(${-w}px)` }, { transform: 'none' }],
-        { duration: reduce ? 0 : 560, easing: 'cubic-bezier(.22, .8, .2, 1)', fill: 'forwards' });
-      // The card leaving shrinks and fades while the one arriving grows into place.
-      const shown = [...track.children].filter(c => !c.inert).length;
-      const small = { opacity: 0, scale: '0.9' }, full = { opacity: 1, scale: '1' };
-      const leaving = track.children[dir > 0 ? 0 : shown], arriving = track.children[dir > 0 ? shown : 0];
-      const fades = reduce ? [] : [leaving.animate([full, small], { duration: 420, easing: 'ease-out', fill: 'forwards' }),
-        arriving.animate([small, full], { duration: 560, easing: 'cubic-bezier(.22, .8, .2, 1)', fill: 'forwards' })];
+      const ease = { duration: reduce ? 0 : 560, easing: 'cubic-bezier(.22, .8, .2, 1)', fill: 'forwards' };
+      const from = { transform: 'none' }, to = { transform: `translateX(${-w}px)` };
+      const slide = track.animate(dir > 0 ? [from, to] : [to, from], ease);
+      const left = track.children[1], right = track.children[n + 1];
+      const fades = [left.animate(dir > 0 ? [full, small] : [small, full], ease), right.animate(dir > 0 ? [small, full] : [full, small], ease)];
       settle = () => {
         settle = null;
         slide.onfinish = null;
         if (dir > 0) track.append(track.firstElementChild);
+        update();
         slide.cancel();
         for (const f of fades) f.cancel();
-        update();
       };
       slide.onfinish = settle;
     };
-    slider.querySelector('.prev').addEventListener('click', () => move(-1));
-    slider.querySelector('.next').addEventListener('click', () => move(1));
+    track.prepend(track.lastElementChild);   // the last card waits on the left, so the first one opens in full view
+    for (const [name, dir] of [['.prev', -1], ['.next', 1]]) {
+      const btn = slider.querySelector(name);
+      btn.addEventListener('click', () => {
+        move(dir);
+        if (!reduce) btn.animate([{ boxShadow: '0 0 0 0 rgba(240, 169, 59, 0.55)' }, { boxShadow: '0 0 0 20px rgba(240, 169, 59, 0)' }], { duration: 550, easing: 'ease-out' });
+      });
+    }
+    // Inert cards let the click through to the view, so a click beside the full cards picks that side.
+    view.addEventListener('click', e => {
+      if (e.target !== view && e.target !== track) return;
+      const l = track.children[1].getBoundingClientRect(), r = track.children[count()].getBoundingClientRect();
+      if (e.clientX < l.left) move(-1);
+      else if (e.clientX > r.right) move(1);
+    });
     let start = null;
     view.addEventListener('touchstart', e => { start = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
     view.addEventListener('touchend', e => {
@@ -173,7 +186,7 @@
       if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) move(dx < 0 ? 1 : -1);
     }, { passive: true });
     if ('ResizeObserver' in window) new ResizeObserver(() => { if (!settle) update(); }).observe(view);
-    addEventListener('load', update);
+    addEventListener('load', () => { if (!settle) update(); });
     update();
   }
 
